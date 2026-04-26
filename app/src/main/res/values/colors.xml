@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="primary">#7A5AF8</color>
+    <color name="primary_dark">#6242E8</color>
+    <color name="secondary">#8AA4FF</color>
+    <color name="accent">#68D5FF</color>
+
+    <color name="surface">#11122B</color>
+    <color name="surface_card">#1A1C3F</color>
+    <color name="surface_card_alt">#242751</color>
+    <color name="surface_elevated">#2D3064</color>
+    <color name="stroke_subtle">#41467A</color>
+    <color name="stroke_strong">#5A60A0</color>
+
+    <color name="text_primary">#F8F7FF</color>
+    <color name="text_secondary">#C5C2EB</color>
+    <color name="text_tertiary">#9F9BCF</color>
+    <color name="success">#31D39A</color>
+    <color name="danger">#FF6B76</color>
+
+    <color name="gradient_bg_start">#2A2154</color>
+    <color name="gradient_bg_mid">#1A1C42</color>
+    <color name="gradient_bg_end">#0F122A</color>
+    <color name="gradient_button_start">#8A6BFF</color>
+    <color name="gradient_button_end">#6B4EFF</color>
+</resources>

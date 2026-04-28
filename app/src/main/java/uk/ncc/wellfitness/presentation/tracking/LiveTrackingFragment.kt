@@ -162,7 +162,14 @@ class LiveTrackingFragment : Fragment(), OnMapReadyCallback {
         if (route.isEmpty()) return
         map.clear()
         val points = route.map { LatLng(it.first, it.second) }
-        map.addPolyline(PolylineOptions().addAll(points).width(8f))
+        val routeWidthPx = resources.getDimension(R.dimen.route_polyline_width)
+        val routeColor = ContextCompat.getColor(requireContext(), R.color.map_route)
+        map.addPolyline(
+            PolylineOptions()
+                .addAll(points)
+                .width(routeWidthPx)
+                .color(routeColor)
+        )
         map.animateCamera(CameraUpdateFactory.newLatLngZoom(points.last(), 16f))
     }
 

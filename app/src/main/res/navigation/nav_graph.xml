@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
     app:startDestination="@id/loginFragment">
 
     <fragment
         android:id="@+id/loginFragment"
         android:name="uk.ncc.wellfitness.presentation.auth.LoginFragment"
+        tools:layout="@layout/fragment_login"
         android:label="Login">
         <action
             android:id="@+id/action_loginFragment_to_registerFragment"
@@ -20,6 +22,7 @@
 
     <fragment
         android:id="@+id/registerFragment"
+        tools:layout="@layout/fragment_register"
         android:name="uk.ncc.wellfitness.presentation.auth.RegisterFragment"
         android:label="Register">
         <action
@@ -31,6 +34,7 @@
 
     <fragment
         android:id="@+id/homeFragment"
+        tools:layout="@layout/fragment_home"
         android:name="uk.ncc.wellfitness.presentation.home.HomeFragment"
         android:label="Home">
         <action
@@ -40,6 +44,7 @@
 
     <fragment
         android:id="@+id/trackingSetupFragment"
+        tools:layout="@layout/fragment_tracking_setup"
         android:name="uk.ncc.wellfitness.presentation.tracking.TrackingSetupFragment"
         android:label="Tracking Setup">
         <action
@@ -49,15 +54,19 @@
 
     <fragment
         android:id="@+id/liveTrackingFragment"
+        tools:layout="@layout/fragment_live_tracking"
         android:name="uk.ncc.wellfitness.presentation.tracking.LiveTrackingFragment"
         android:label="Live Tracking" />
 
     <fragment
+        tools:layout="@layout/fragment_activity_logs"
         android:id="@+id/activityLogsFragment"
+
         android:name="uk.ncc.wellfitness.presentation.logs.ActivityLogsFragment"
         android:label="Activity Logs" />
 
     <fragment
+         tools:layout="@layout/fragment_profile"
         android:id="@+id/profileFragment"
         android:name="uk.ncc.wellfitness.presentation.profile.ProfileFragment"
         android:label="Profile" />

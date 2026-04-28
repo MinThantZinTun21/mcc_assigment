@@ -34,7 +34,9 @@ class MainActivity : AppCompatActivity() {
                 destination.id != R.id.trackingSetupFragment &&
                 destination.id != R.id.liveTrackingFragment
             binding.bottomNavigation.isVisible = showMainChrome
+            binding.bottomNavDivider.isVisible = showMainChrome
             binding.toolbar.isVisible = showMainChrome
+            binding.toolbarDivider.isVisible = showMainChrome
             if (showMainChrome) {
                 binding.toolbar.title = destination.label ?: getString(R.string.app_name)
             }

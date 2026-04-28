@@ -1,6 +1,7 @@
 package uk.ncc.wellfitness.presentation.auth
 
 import android.os.Bundle
+import android.util.Patterns
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -10,6 +11,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import com.google.android.material.textfield.TextInputLayout
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import uk.ncc.wellfitness.R
@@ -32,6 +34,8 @@ class RegisterFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         binding.btnRegister.setOnClickListener {
+            if (!validateRegisterInputs()) return@setOnClickListener
+
             viewModel.register(
                 name = binding.etName.text.toString().trim(),
                 email = binding.etEmail.text.toString().trim(),
@@ -40,7 +44,7 @@ class RegisterFragment : Fragment() {
                 age = binding.etAge.text.toString().toIntOrNull() ?: 0,
                 weight = binding.etWeight.text.toString().toDoubleOrNull() ?: 0.0,
                 height = binding.etHeight.text.toString().toDoubleOrNull() ?: 0.0,
-                goal = binding.etGoal.text.toString().trim()
+                goal ="0"
             )
         }
 
@@ -58,5 +62,66 @@ class RegisterFragment : Fragment() {
     override fun onDestroyView() {
         _binding = null
         super.onDestroyView()
+    }
+
+    private fun validateRegisterInputs(): Boolean {
+        val email = binding.etEmail.text?.toString()?.trim().orEmpty()
+        val requiredChecks = listOf(
+            validateRequired(
+                input = binding.etName.text?.toString()?.trim().orEmpty(),
+                layout = binding.tilName
+            ),
+            validateRequired(
+                input = email,
+                layout = binding.tilEmail
+            ),
+            validateRequired(
+                input = binding.etPassword.text?.toString().orEmpty(),
+                layout = binding.tilPassword
+            ),
+            validateRequired(
+                input = binding.etGender.text?.toString()?.trim().orEmpty(),
+                layout = binding.tilGender
+            ),
+            validateRequired(
+                input = binding.etAge.text?.toString()?.trim().orEmpty(),
+                layout = binding.tilAge
+            ),
+            validateRequired(
+                input = binding.etWeight.text?.toString()?.trim().orEmpty(),
+                layout = binding.tilWeight
+            ),
+            validateRequired(
+                input = binding.etHeight.text?.toString()?.trim().orEmpty(),
+                layout = binding.tilHeight
+            )
+        )
+
+        val areRequiredFieldsValid = requiredChecks.all { it }
+        val isEmailFormatValid = validateEmailFormat(email, binding.tilEmail)
+
+        return areRequiredFieldsValid && isEmailFormatValid
+    }
+
+    private fun validateRequired(input: String, layout: TextInputLayout): Boolean {
+        return if (input.isBlank()) {
+            layout.error = getString(R.string.required_field)
+            false
+        } else {
+            layout.error = null
+            true
+        }
+    }
+
+    private fun validateEmailFormat(email: String, layout: TextInputLayout): Boolean {
+        if (email.isBlank()) return false
+
+        return if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            layout.error = getString(R.string.invalid_email)
+            false
+        } else {
+            layout.error = null
+            true
+        }
     }
 }

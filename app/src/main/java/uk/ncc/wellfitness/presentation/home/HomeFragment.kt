@@ -51,6 +51,27 @@ class HomeFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.uiState.collect { state ->
+                binding.tvWeeklyRunningCalories.text = getString(
+                    R.string.home_weekly_activity_kcal,
+                    state.weeklyCaloriesByActivity["Running"] ?: 0
+                )
+                binding.tvWeeklyCyclingCalories.text = getString(
+                    R.string.home_weekly_activity_kcal,
+                    state.weeklyCaloriesByActivity["Cycling"] ?: 0
+                )
+                binding.tvWeeklyWeightliftingCalories.text = getString(
+                    R.string.home_weekly_activity_kcal,
+                    state.weeklyCaloriesByActivity["Weightlifting"] ?: 0
+                )
+                binding.tvWeeklyYogaCalories.text = getString(
+                    R.string.home_weekly_activity_kcal,
+                    state.weeklyCaloriesByActivity["Yoga"] ?: 0
+                )
+                binding.tvWeeklyBoxingCalories.text = getString(
+                    R.string.home_weekly_activity_kcal,
+                    state.weeklyCaloriesByActivity["Boxing"] ?: 0
+                )
+
                 val first = state.recentLogs.getOrNull(0)
                 val second = state.recentLogs.getOrNull(1)
 

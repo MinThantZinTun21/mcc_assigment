@@ -2,22 +2,23 @@
 <resources>
     <dimen name="space_xs">4dp</dimen>
     <dimen name="space_sm">8dp</dimen>
-    <dimen name="space_md">12dp</dimen>
+    <dimen name="space_md">16dp</dimen>
     <dimen name="space_lg">16dp</dimen>
-    <dimen name="space_xl">20dp</dimen>
+    <dimen name="space_xl">24dp</dimen>
     <dimen name="space_2xl">24dp</dimen>
     <dimen name="space_3xl">32dp</dimen>
 
     <dimen name="screen_horizontal_padding">16dp</dimen>
     <dimen name="screen_content_padding">24dp</dimen>
-    <dimen name="card_radius">20dp</dimen>
-    <dimen name="radius_xs">10dp</dimen>
-    <dimen name="radius_sm">14dp</dimen>
-    <dimen name="radius_md">20dp</dimen>
-    <dimen name="radius_lg">28dp</dimen>
+    <dimen name="card_radius">12dp</dimen>
+    <dimen name="radius_xs">8dp</dimen>
+    <dimen name="radius_sm">10dp</dimen>
+    <dimen name="radius_md">12dp</dimen>
+    <dimen name="radius_lg">16dp</dimen>
     <dimen name="button_height">56dp</dimen>
     <dimen name="toolbar_corner_radius">18dp</dimen>
-    <dimen name="elevation_card">6dp</dimen>
-    <dimen name="elevation_button">4dp</dimen>
+    <dimen name="elevation_card">4dp</dimen>
+    <dimen name="elevation_button">2dp</dimen>
     <dimen name="toolbar_horizontal_padding">16dp</dimen>
+    <dimen name="route_polyline_width">12dp</dimen>
 </resources>

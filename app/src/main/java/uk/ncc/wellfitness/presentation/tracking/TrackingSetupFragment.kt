@@ -88,11 +88,11 @@ class TrackingSetupFragment : Fragment() {
 
     private fun getIcon(activityType: String): Int {
         return when (activityType.lowercase()) {
-            "running" -> android.R.drawable.ic_media_play
-            "weightlifting" -> android.R.drawable.ic_menu_manage
-            "yoga" -> android.R.drawable.ic_menu_compass
-            "boxing" -> android.R.drawable.ic_menu_compass
-            else -> android.R.drawable.ic_menu_compass
+            "running" -> R.drawable.ic_wf_running
+            "weightlifting" -> R.drawable.ic_wf_weightlifting
+            "yoga" -> R.drawable.ic_wf_yoga
+            "boxing" -> R.drawable.ic_wf_boxing
+            else -> R.drawable.ic_wf_cycling
         }
     }
 
